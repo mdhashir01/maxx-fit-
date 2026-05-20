@@ -1,0 +1,508 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitTrack Pro</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#111827;
+      color:white;
+    }
+
+    header{
+      background:#0f172a;
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:2px solid #1e293b;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    header h1{
+      color:#22c55e;
+    }
+
+    nav a{
+      color:white;
+      margin-left:20px;
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    .hero{
+      padding:60px 20px;
+      text-align:center;
+      background:linear-gradient(to right,#0f172a,#1e293b);
+    }
+
+    .hero h2{
+      font-size:42px;
+      margin-bottom:15px;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:#cbd5e1;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:40px 0;
+    }
+
+    .section-title{
+      margin-bottom:25px;
+      color:#22c55e;
+      font-size:30px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#22c55e;
+    }
+
+    iframe{
+      width:100%;
+      height:200px;
+      border:none;
+      border-radius:10px;
+      margin-top:10px;
+    }
+
+    ul{
+      margin-top:15px;
+      padding-left:20px;
+    }
+
+    li{
+      margin-bottom:10px;
+    }
+
+    button{
+      background:#22c55e;
+      border:none;
+      padding:10px 15px;
+      border-radius:8px;
+      cursor:pointer;
+      color:white;
+      font-weight:bold;
+      margin-top:10px;
+    }
+
+    button:hover{
+      background:#16a34a;
+    }
+
+    .completed{
+      background:#16a34a !important;
+    }
+
+    .tracker{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .tracker-box{
+      flex:1;
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      min-width:250px;
+    }
+
+    input, select{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border:none;
+      border-radius:8px;
+      background:#334155;
+      color:white;
+    }
+
+    .split-list{
+      margin-top:15px;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      background:#0f172a;
+      margin-top:40px;
+    }
+
+    .auth{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .auth-box{
+      flex:1;
+      background:#1e293b;
+      padding:20px;
+      border-radius:12px;
+      min-width:300px;
+    }
+
+    .badge{
+      background:#22c55e;
+      color:white;
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:20px;
+      font-size:12px;
+      margin-top:10px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>FitTrack Pro</h1>
+
+  <nav>
+    <a href="#workouts">Workouts</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#splits">Splits</a>
+    <a href="#athletes">Athletes</a>
+    <a href="#account">Account</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Train Smarter Without A Personal Trainer</h2>
+  <p>
+    Daily workout routines, AI video demos, workout tracking,
+    custom splits, and athlete-specific training plans.
+  </p>
+</section>
+
+<div class="container" id="workouts">
+
+  <h2 class="section-title">Single Muscle Workout Routines</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Chest Day</h3>
+
+      <span class="badge">5 Exercises</span>
+
+      <ul>
+        <li>Bench Press - 4 x 10</li>
+        <li>Incline Dumbbell Press - 4 x 12</li>
+        <li>Cable Fly - 3 x 15</li>
+        <li>Push Ups - 3 x Failure</li>
+        <li>Pec Deck - 3 x 12</li>
+      </ul>
+
+      <iframe src="https://www.youtube.com/embed/rT7DgCr-3pg"></iframe>
+
+      <button onclick="completeWorkout(this)">
+        Mark Completed
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Back Day</h3>
+
+      <span class="badge">6 Exercises</span>
+
+      <ul>
+        <li>Deadlift - 4 x 6</li>
+        <li>Pull Ups - 4 x 10</li>
+        <li>Lat Pulldown - 3 x 12</li>
+        <li>Barbell Row - 4 x 10</li>
+        <li>Seated Row - 3 x 12</li>
+        <li>Hyperextensions - 3 x 15</li>
+      </ul>
+
+      <iframe src="https://www.youtube.com/embed/eGo4IYlbE5g"></iframe>
+
+      <button onclick="completeWorkout(this)">
+        Mark Completed
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container">
+
+  <h2 class="section-title">Double Muscle Workout Routines</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Chest + Triceps</h3>
+
+      <ul>
+        <li>Bench Press - 4 x 8</li>
+        <li>Incline Press - 4 x 10</li>
+        <li>Dips - 3 x 12</li>
+        <li>Skull Crushers - 3 x 12</li>
+        <li>Tricep Pushdown - 3 x 15</li>
+      </ul>
+
+      <iframe src="https://www.youtube.com/embed/VmB1G1K7v94"></iframe>
+
+      <button onclick="completeWorkout(this)">
+        Mark Completed
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Back + Biceps</h3>
+
+      <ul>
+        <li>Deadlift - 4 x 5</li>
+        <li>Lat Pulldown - 4 x 10</li>
+        <li>Barbell Curl - 3 x 12</li>
+        <li>Hammer Curl - 3 x 12</li>
+        <li>Face Pulls - 3 x 15</li>
+      </ul>
+
+      <iframe src="https://www.youtube.com/embed/ykJmrZ5v0Oo"></iframe>
+
+      <button onclick="completeWorkout(this)">
+        Mark Completed
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container" id="tracker">
+
+  <h2 class="section-title">Workout Tracker</h2>
+
+  <div class="tracker">
+
+    <div class="tracker-box">
+      <h3>Track Reps</h3>
+
+      <input type="number" id="reps" placeholder="Enter Reps">
+
+      <button onclick="saveReps()">Save Reps</button>
+
+      <p id="repResult"></p>
+    </div>
+
+    <div class="tracker-box">
+      <h3>Track Steps</h3>
+
+      <input type="number" id="steps" placeholder="Enter Steps">
+
+      <button onclick="saveSteps()">Save Steps</button>
+
+      <p id="stepResult"></p>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container" id="splits">
+
+  <h2 class="section-title">Workout Splits</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Push Pull Legs</h3>
+
+      <ul>
+        <li>Push - Chest, Shoulder, Triceps</li>
+        <li>Pull - Back, Biceps</li>
+        <li>Legs - Quads, Hamstrings, Calves</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Arnold Split</h3>
+
+      <ul>
+        <li>Chest + Back</li>
+        <li>Shoulders + Arms</li>
+        <li>Legs</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Create Your Own Split</h3>
+
+      <input type="text" id="customSplit" placeholder="Example: Chest + Biceps">
+
+      <button onclick="addSplit()">Add Split</button>
+
+      <div class="split-list" id="splitList"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container" id="athletes">
+
+  <h2 class="section-title">Athlete Training Programs</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Powerlifting Program</h3>
+
+      <ul>
+        <li>Heavy Squats</li>
+        <li>Bench Press</li>
+        <li>Deadlifts</li>
+        <li>Low Reps High Weight</li>
+        <li>Strength Focused</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Weightlifting Program</h3>
+
+      <ul>
+        <li>Clean & Jerk</li>
+        <li>Snatch</li>
+        <li>Front Squats</li>
+        <li>Explosive Training</li>
+        <li>Mobility Work</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Wrestling Conditioning</h3>
+
+      <ul>
+        <li>HIIT Cardio</li>
+        <li>Grip Strength</li>
+        <li>Explosive Pushups</li>
+        <li>Battle Ropes</li>
+        <li>Core Training</li>
+      </ul>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container" id="account">
+
+  <h2 class="section-title">User Accounts</h2>
+
+  <div class="auth">
+
+    <div class="auth-box">
+      <h3>Create Account</h3>
+
+      <input type="text" placeholder="Full Name">
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+
+      <button onclick="registerUser()">Register</button>
+    </div>
+
+    <div class="auth-box">
+      <h3>Login</h3>
+
+      <input type="email" placeholder="Email">
+      <input type="password" placeholder="Password">
+
+      <button onclick="loginUser()">Login</button>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>FitTrack Pro © 2026 | Workout Smarter</p>
+</footer>
+
+<script>
+
+  function completeWorkout(button){
+    button.innerText = "Completed ✓";
+    button.classList.add("completed");
+  }
+
+  function saveReps(){
+    let reps = document.getElementById("reps").value;
+
+    document.getElementById("repResult").innerHTML =
+      "Saved Reps: " + reps;
+  }
+
+  function saveSteps(){
+    let steps = document.getElementById("steps").value;
+
+    document.getElementById("stepResult").innerHTML =
+      "Saved Steps: " + steps;
+  }
+
+  function addSplit(){
+
+    let split = document.getElementById("customSplit").value;
+
+    let div = document.createElement("div");
+
+    div.innerHTML = "✓ " + split;
+
+    document.getElementById("splitList").appendChild(div);
+
+    document.getElementById("customSplit").value = "";
+  }
+
+  function registerUser(){
+    alert("Account Created Successfully!");
+  }
+
+  function loginUser(){
+    alert("Login Successful!");
+  }
+
+</script>
+
+</body>
+</html>
+```
